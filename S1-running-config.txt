@@ -1,0 +1,274 @@
+S1#show run
+Building configuration...
+
+Current configuration : 5182 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname S1
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface Port-channel1
+ description "PAgP Trunk with s2"
+ switchport trunk native vlan 66
+ switchport trunk allowed vlan 20,30,40,66
+ switchport mode trunk
+!
+interface Port-channel3
+ description "static Trunk with s3"
+ switchport trunk native vlan 66
+ switchport trunk allowed vlan 20,30,40,66
+ switchport mode trunk
+!
+interface FastEthernet0/1
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/2
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/3
+ description "trunk with s2"
+ switchport trunk native vlan 66
+ switchport trunk allowed vlan 20,30,40,66
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface FastEthernet0/4
+ description "trunk with s2"
+ switchport trunk native vlan 66
+ switchport trunk allowed vlan 20,30,40,66
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface FastEthernet0/5
+ description "trunk with s3"
+ switchport trunk native vlan 66
+ switchport trunk allowed vlan 20,30,40,66
+ switchport mode trunk
+ channel-group 3 mode on
+!
+interface FastEthernet0/6
+ description "trunk with s3"
+ switchport trunk native vlan 66
+ switchport trunk allowed vlan 20,30,40,66
+ switchport mode trunk
+ channel-group 3 mode on
+!
+interface FastEthernet0/7
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/8
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/9
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/10
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/11
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/12
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/13
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/14
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/15
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/16
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/17
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/18
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/19
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/20
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/21
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/22
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/23
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface FastEthernet0/24
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface GigabitEthernet0/1
+ description "trunk with s3"
+ switchport trunk native vlan 66
+ switchport trunk allowed vlan 20,30,40,66
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description "unused port-Blackhole"
+ switchport access vlan 50
+ switchport mode access
+ switchport nonegotiate
+ no cdp enable
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan40
+ description "Mgmt SVI"
+ ip address 10.19.40.98 255.255.255.128
+!
+ip default-gateway 10.19.40.1
+!
+!
+!
+!
+line con 0
+ logging synchronous
+ exec-timeout 90 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+

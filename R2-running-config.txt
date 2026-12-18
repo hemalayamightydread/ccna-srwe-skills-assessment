@@ -1,0 +1,104 @@
+R2#show run
+Building configuration...
+
+Current configuration : 1898 bytes
+!
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R2
+!
+no ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+spanning-tree mode pvst
+!
+interface Loopback0
+ description "simulated remote device"
+ ip address 209.165.201.1 255.255.255.224
+ ipv6 address 2001:DB8:ACAD:201::1/64
+!
+interface GigabitEthernet0/0/0
+ description "link to sw4"
+ ip address 172.16.1.2 255.255.255.0
+ duplex auto
+ speed auto
+ standby version 2
+ standby 1 ip 172.16.1.99
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/1/0
+ description "link 1 to r1"
+ ip address 10.255.255.2 255.255.255.252
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:ACAD:FE::2/64
+!
+interface Serial0/1/1
+ description "link 2 to r1"
+ ip address 10.255.255.6 255.255.255.252
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:ACAD:FF::2/64
+!
+interface Vlan1
+ mac-address 0090.0c27.5801
+ no ip address
+ shutdown
+!
+ip classless
+ip route 10.19.20.0 255.255.255.0 Serial0/1/1 
+ip route 10.19.20.0 255.255.255.0 Serial0/1/0 3
+ip route 10.19.30.0 255.255.255.0 Serial0/1/1 
+ip route 10.19.30.0 255.255.255.0 Serial0/1/0 3
+ip route 10.19.40.0 255.255.255.0 Serial0/1/1 
+ip route 10.19.40.0 255.255.255.0 Serial0/1/0 3
+!
+ip flow-export version 9
+!
+ipv6 route 2001:DB8:ACAD:20::/64 2001:DB8:ACAD:FF::1
+ipv6 route 2001:DB8:ACAD:20::/64 2001:DB8:ACAD:FE::1 3
+ipv6 route 2001:DB8:ACAD:30::/64 2001:DB8:ACAD:FF::1
+ipv6 route 2001:DB8:ACAD:30::/64 2001:DB8:ACAD:FE::1 3
+ipv6 route 2001:DB8:ACAD:40::/64 2001:DB8:ACAD:FF::1
+ipv6 route 2001:DB8:ACAD:40::/64 2001:DB8:ACAD:FE::1 3
+!
+line con 0
+ exec-timeout 90 0
+ logging synchronous
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
