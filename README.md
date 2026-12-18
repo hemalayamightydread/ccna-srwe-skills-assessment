@@ -16,9 +16,7 @@ Cisco Switching, Routing, and Wireless Essentials (SRWE) skills assessment compl
 - [Switch 3 (`S3-running-config.txt`)](./S3-running-config.txt)
 
 ## Key Lab Areas
-- VLANs, trunking, and inter-VLAN routing
-- Redundancy and switching controls (e.g., STP, EtherChannel, HSRP — *adjust to match your topology*)
-- Routing and reachability verification
+- Redundancy, switching controls, and services (EtherChannel, DHCP, and switch security)
 
 ## Verification Preview
 
